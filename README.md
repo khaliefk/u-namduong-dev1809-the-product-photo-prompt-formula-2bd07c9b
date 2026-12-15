@@ -6,14 +6,14 @@
 
 Entry for the [The Product Photo Prompt Formula](https://make.fun/bounty/u-namduong-dev1809-the-product-photo-prompt-formula-2bd07c9b) bounty on make.fun.
 
-> FORMULA: Studio product photo of [PRODUCT: color+material+item], centered, fills 80% of frame, [LIGHTING: soft diffused key light upper-left, gentle fill right, soft contact shadow, controlled reflections], [BACKGROUND: seamless matte #F2F2F2 backdrop], [ANGLE: three-quarter, 30° above eye level], [LENS: 85mm f/8], [STYLE: clean e-commerce, square 1:1, crisp texture, accurate color, no props/hands/text].
-> EXAMPLE: Studio product photo of matte black wireless earbuds case, centered, fills 80% of frame, soft diffused key light upper-left, gentle fill right, soft contact shadow, controlled reflections, seamless matte #F2F2F2 backdrop, three-quarter, 30° above eye level, 85mm f/8, clean e-commerce, square 1:1, crisp texture, accurate color, no props/hands/text.
+> FORMULA (swap [PRODUCT] only): Studio photo of [PRODUCT: colour+material+item, front-facing], centred, 85% frame height, [BACKGROUND: seamless matte-white sweep], [ANGLE: slight three-quarter, camera 15° above centre], [LIGHTING: softbox 45° camera-left, fill card right, soft shadow under base], [LENS: 85mm f/8, front in focus, all sharp], [STYLE: square 1:1 catalogue, true colour, no props/hands/added text/duplicates].
+> EXAMPLE: Amber glass serum bottle, white dropper cap, blank label front-facing, centred, 85% frame height, matte-white sweep, slight three-quarter, camera 15° above centre, softbox 45° camera-left, fill card right, soft shadow under base, 85mm f/8, label in focus, all sharp, square 1:1 catalogue, true colour, no props/hands/added text/duplicates.
 
-766 characters, 100 words.
+772 characters, 101 words.
 
 ## Why it is reusable
 
-All five photographic decisions are labelled slots with a working default already inside: `[LIGHTING: soft diffused key light upper-left, gentle fill right, soft contact shadow, controlled reflections]`, `[BACKGROUND: seamless matte #F2F2F2 backdrop]`, `[ANGLE: three-quarter, 30° above eye level]`, `[LENS: 85mm f/8]`, and `[STYLE: clean e-commerce, square 1:1, crisp texture, accurate color, no props/hands/text]`, plus `[PRODUCT: color+material+item]`. Lighting describes the light's effect, not studio gear, so nothing extra gets rendered. For a new product the seller swaps the product phrase (and the background hex if wanted) and keeps every other default as-is: "amber glass serum bottle" drops into the same sentence and nothing else is rewritten. The example is the formula with every slot resolved for a matte black wireless earbuds case, a small product a seller can paste into an image tool today.
+The opening instruction tells the seller exactly what to change: swap `[PRODUCT]` and keep every other decision. Each photographic choice already carries a working default, covering the background sweep, a slight three-quarter camera position 15 degrees above centre, a softbox at 45 degrees camera-left with a fill card opposite, an 85mm lens at f/8 focused on the front, and a square catalogue style in true colour. The shadow under the base grounds the item on the sweep instead of leaving it floating. Guards against props, hands, added text and duplicates target the failures image tools most often add to a listing shot. The example resolves every slot for an amber glass serum bottle, so a seller can see the finished prompt before substituting, say, a ceramic mug or a steel water bottle in the product phrase alone.
 
 ## Run
 
@@ -21,4 +21,4 @@ All five photographic decisions are labelled slots with a working default alread
 python3 main.py
 ```
 
-Writes the entry to `/output/entry.txt` (UTF-8), falling back to `./entry.txt` when `/output` is not writable, validates 1-780 characters and under 120 words, and prints it with its counts.
+Writes the entry to `/output/entry.txt` (UTF-8, mode 0644), falling back to `./entry.txt` when `/output` is not writable. The program checks the 1-780 character gate and the under-120-word limit, then prints the entry with its counts.
